@@ -55,3 +55,26 @@ try:
 except:
     hou.ui.displayMessage("Please select a null node")
 ```
+#### Copy Output Path of ROPs for Nuke
+```python
+import hou
+nodes = hou.selectedNodes()
+
+paths = []
+# run through nodes for path.
+
+for node in nodes:
+    path_parm = node.parm("ar_picture")
+    path = path_parm.evalAsString()
+    fixed_path = path.rsplit("/", 1)[0] + "/"
+    
+    # replace frame num with hashes.
+    #split_path = path.rsplit(".", 2)
+    #fixed_path = split_path[0] + ".####." + split_path[2]
+    
+    paths.append(fixed_path)
+
+paths = '\n'.join(paths)
+
+hou.ui.copyTextToClipboard(paths)
+```
