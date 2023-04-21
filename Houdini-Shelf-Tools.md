@@ -78,3 +78,13 @@ paths = '\n'.join(paths)
 
 hou.ui.copyTextToClipboard(paths)
 ```
+#### Post Sim Scale RBD objects
+```c
+float realage = max(0, f@Frame - i@bframe);
+matrix3 xform = primintrinsic(0, "transform", i@ptnum);
+float maxsize = pow(fit01(rand(@id), 1, 1.2), 2);
+xform *= fit(realage, 0, chf("scale_up_frames"), 0, maxsize);
+setprimintrinsic(0, "transform", i@ptnum, xform, "set");
+vector scale = cracktransform(0, 0, 2, 0, xform);
+f@pscale = avg(scale);
+```
